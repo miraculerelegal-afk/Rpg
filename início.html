@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RPG Mesa Hardcore</title>
+<style>
+/* FONTE E FUNDO */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #000 url('https://i.imgur.com/Wm5Vq3A.png') repeat;
+  color: #f0f0f0;
+  background-size: cover;
+}
+
+/* HEADER */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  background: #111;
+  border-bottom: 4px solid #8B0000;
+  box-shadow: 0 0 20px #550000;
+}
+
+header h1 {
+  color: #ff4444;
+  text-shadow: 0 0 10px #aa0000;
+}
+
+/* MENU */
+.menu-icon {
+  font-size: 28px;
+  cursor: pointer;
+  color: #ff3333;
+  text-shadow: 0 0 6px #aa0000;
+}
+
+/* SIDEBAR */
+.sidebar {
+  height: 100%;
+  width: 0;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background: #111;
+  overflow-x: hidden;
+  transition: 0.4s;
+  padding-top: 60px;
+  z-index: 1000;
+  border-right: 3px solid #8B0000;
+  box-shadow: inset 0 0 15px #330000;
+}
+
+.sidebar a {
+  padding: 12px 24px;
+  text-decoration: none;
+  font-size: 18px;
+  color: #fff;
+  display: block;
+  border-bottom: 1px solid #550000;
+}
+
+.sidebar a:hover {
+  background: #330000;
+  color: #ff4444;
+}
+
+.closebtn {
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  font-size: 36px;
+  color: #ff3333;
+  cursor: pointer;
+}
+
+/* MAIN E CARDS */
+main {
+  padding: 20px;
+}
+
+.card {
+  background: #111;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  border: 2px solid #8B0000;
+  box-shadow: 0 0 15px #550000 inset;
+}
+
+/* BOTÕES */
+button {
+  background: #8B0000;
+  border: none;
+  padding: 6px 10px;
+  margin: 2px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #fff;
+  text-shadow: 0 0 3px #330000;
+}
+
+button:hover {
+  background: #ff0000;
+}
+
+/* INPUTS */
+input[type=number], input[type=text], input[type=password] {
+  width: 140px;
+  margin-bottom: 5px;
+  background: #111;
+  border: 1px solid #550000;
+  color: #fff;
+  padding: 4px 6px;
+  border-radius: 4px;
+}
+
+/* HOTBAR */
+.hotbar {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin-top: 5px;
+}
+
+.hotbar-item {
+  background: #550000;
+  padding: 3px 6px;
+  font-size: 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  color: #fff;
+  text-shadow: 0 0 2px #330000;
+}
+
+.hotbar-item:hover {
+  background: #ff3333;
+}
+
+/* HITBOX / ANOTAÇÕES / MISSÕES */
+.hitbox {
+  background: #220000;
+  color: #fff;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 4px;
+  text-align: center;
+  border: 2px solid #8B0000;
+  box-shadow: 0 0 10px #550000 inset;
+}
+
+/* MISSÕES */
+#missoes-list .hitbox {
+  background: #330000;
+  border: 1px solid #550000;
+  border-radius: 6px;
+  padding: 8px;
+  color: #fff;
+  font-size: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#missoes-list .hitbox button {
+  background: #8B0000;
+  border: none;
+  padding: 4px 8px;
+  margin-left: 6px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  color: #fff;
+}
+
+#missoes-list .hitbox button:hover {
+  background: #ff0000;
+}
+
+#missoes-mestre input[type="text"] {
+  width: 200px;
+  padding: 4px 6px;
+  border-radius: 4px;
+  border: 1px solid #550000;
+  background: #111;
+  color: #fff;
+  font-size: 14px;
+}
+
+#missoes-mestre button {
+  background: #8B0000;
+  border: none;
+  padding: 4px 10px;
+  margin-left: 6px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #fff;
+}
+
+#missoes-mestre button:hover {
+  background: #ff0000;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <span class="menu-icon" onclick="openNav()">&#9776;</span>
+  <h1>RPG Hardcore</h1>
+</header>
+
+<div id="mySidebar" class="sidebar">
+  <span class="closebtn" onclick="closeNav()">&times;</span>
+  <a href="#cadastro">👥 Jogadores</a>
+  <a href="#personagens">🧙 Personagens</a>
+  <a href="#npcs">👤 NPCs</a>
+  <a href="#missoes">📜 Missões</a>
+  <a href="#diario">📖 Diário</a>
+  <a href="#dados">🎲 Rolagem de Dados</a>
+</div>
+
+<main>
+<!-- CADASTRO -->
+<section id="cadastro" class="card">
+<h2>Cadastro de Jogadores</h2>
+<input type="text" id="player-name" placeholder="Digite seu nickname"><br>
+<input type="password" id="player-pass" placeholder="Crie sua senha"><br>
+<label><input type="radio" name="role" value="mestre"> Mestre</label>
+<label><input type="radio" name="role" value="player" checked> Jogador</label><br>
+<button id="btn-add-player">Entrar</button>
+<div id="players-list"></div>
+</section>
+
+<!-- PERSONAGENS -->
+<section id="personagens" class="card">
+<h2>Personagens</h2>
+<select id="personagem-select"></select>
+<div id="personagem-info"></div>
+</section>
+
+<!-- NPCS -->
+<section id="npcs" class="card">
+<h2>NPCs</h2>
+<div id="npc-buttons"></div>
+<button id="npc-next-page">Próxima Página</button>
+<div id="npc-info"></div>
+<div id="npc-mestre-actions" style="margin-top:10px;"></div>
+</section>
+
+<!-- MISSÕES -->
+<section id="missoes" class="card">
+<h2>Missões</h2>
+<div id="missoes-list"></div>
+<div id="missoes-mestre">
+  <input type="text" id="nova-missao-text" placeholder="Descrição da missão">
+  <button onclick="adicionarMissao()">Adicionar Missão</button>
+</div>
+</section>
+
+<!-- DIÁRIO -->
+<section id="diario" class="card">
+<h2>Diário Privado</h2>
+<input type="text" id="diario-nick" placeholder="Nickname"><br>
+<input type="password" id="diario-pass" placeholder="Senha"><br>
+<button id="btn-acessar-diario">Acessar</button>
+<div id="diario-conteudo"></div>
+</section>
+
+<!-- DADOS -->
+<section id="dados" class="card">
+<h2>🎲 Rolagem de Dados</h2>
+<label for="tipo-dado">Tipo de dado:</label>
+<select id="tipo-dado">
+<option value="4">D4</option>
+<option value="6" selected>D6</option>
+<option value="8">D8</option>
+<option value="10">D10</option>
+<option value="12">D12</option>
+<option value="20">D20</option>
+</select>
+<button onclick="rolarDado()">Rolar</button>
+<div id="resultado-dado" class="hitbox" style="margin-top:10px;"></div>
+</section>
+
+<script>
+// SIDEBAR
+function openNav(){document.getElementById("mySidebar").style.width="250px";}
+function closeNav(){document.getElementById("mySidebar").style.width="0";}
+
+// JOGADORES
+let players=[]; let mestre=null; let loggedPlayer=null;
+function updatePlayersList(){const listDiv=document.getElementById('players-list'); listDiv.innerHTML=players.map(p=>`${p.name} (${p.role})`).join('<br>'); updateCharacterSelect();}
+function isMestre(){return loggedPlayer && loggedPlayer.role==='mestre';}
+document.getElementById('btn-add-player').addEventListener('click',()=>{
+  const name=document.getElementById('player-name').value.trim();
+  const pass=document.getElementById('player-pass').value.trim();
+  const role=document.querySelector('input[name="role"]:checked').value;
+  if(!name||!pass){alert('Nickname e senha são obrigatórios'); return;}
+  if(role==='mestre'&&mestre){alert('Já existe um Mestre'); return;}
+  if(players.some(p=>p.name===name)){alert('Nickname já cadastrado'); return;}
+  const player={name,pass,role,vida:20,inventario:[],habilidades:[],diario:[],missaoAtual:null};
+  players.push(player); if(role==='mestre') mestre=name;
+  updatePlayersList();
+  document.getElementById('player-name').value=''; document.getElementById('player-pass').value='';
+});
+
+// DIÁRIO
+document.getElementById('btn-acessar-diario').addEventListener('click',()=>{
+  const nick=document.getElementById('diario-nick').value.trim();
+  const pass=document.getElementById('diario-pass').value.trim();
+  const player=players.find(p=>p.name===nick && p.pass===pass);
+  const conteudoDiv=document.getElementById('diario-conteudo');
+  if(!player){conteudoDiv.innerHTML=`<div class="hitbox">Senha incorreta ou nickname não existe!</div>`; loggedPlayer=null; return;}
+  loggedPlayer=player; renderDiario(player);
+});
+
+function renderDiario(player){
+  const div=document.getElementById('diario-conteudo');
+  div.innerHTML=`📝 Diário de ${player.name}:<br>${player.diario.join('<br>')||'Sem anotações ainda.'}`;
+  const addBtn=document.createElement('button'); addBtn.innerText='Adicionar anotação';
+  addBtn.onclick=()=>{const text=prompt('Digite sua anotação:'); if(text){player.diario.push(text); renderDiario(player);}};
+  div.appendChild(addBtn);
+}
+
+// PERSONAGENS
+function updateCharacterSelect(){const sel=document.getElementById('personagem-select'); sel.innerHTML=''; players.forEach(p=>{const opt=document.createElement('option'); opt.value=p.name; opt.innerText=p.name; sel.appendChild(opt);}); updatePersonagem();}
+document.getElementById('personagem-select').addEventListener('change',updatePersonagem);
+function updatePersonagem(){const sel=document.getElementById('personagem-select'); const p=players.find(x=>x.name===sel.value); if(!p) return;
+let html=`Vida: <input type="number" value="${p.vida}" ${isMestre()?`onchange="changeVida('${p.name}',this.value)"`:'disabled'}><br>`;
+html+=`Inventário:<div class="hotbar">`; p.inventario.forEach((i,idx)=>{html+=`<div class="hotbar-item" onclick="removeItem('${p.name}',${idx})">${i}</div>`;}); html+=`<div class="hotbar-item" onclick="addItem('${p.name}')">+ Item</div></div>`;
+html+=`Habilidades:<div class="hotbar">`; p.habilidades.forEach((h,idx)=>{html+=`<div class="hotbar-item" onclick="removeHabilidade('${p.name}',${idx})">${h}</div>`;}); html+=`<div class="hotbar-item" onclick="addHabilidade('${p.name}')">+ Habilidade</div></div>`;
+document.getElementById('personagem-info').innerHTML=html;}
+function changeVida(name,value){if(!isMestre()){alert('Somente o Mestre pode alterar!'); return;} const p=players.find(x=>x.name===name); if(p)p.vida=Number(value); updatePersonagem();}
+function addItem(name){const n=prompt('Nome do item:'); if(!n) return; const p=players.find(x=>x.name===name); p.inventario.push(n); updatePersonagem();}
+function removeItem(name,idx){const p=players.find(x=>x.name===name); p.inventario.splice(idx,1); updatePersonagem();}
+function addHabilidade(name){const h=prompt('Nome da habilidade:'); if(!h) return; const p=players.find(x=>x.name===name); p.habilidades.push(h); updatePersonagem();}
+function removeHabilidade(name,idx){const p=players.find(x=>x.name===name); p.habilidades.splice(idx,1); updatePersonagem();}
+
+// NPCs
+let npcs=[]; let npcPage=0; const npcPerPage=3;
+function renderNPCs(){const container=document.getElementById('npc-buttons'); container.innerHTML=''; const start=npcPage*npcPerPage; const end=Math.min(start+npcPerPage,npcs.length); for(let i=start;i<end;i++){const btn=document.createElement('button'); btn.innerText=npcs[i].nome; btn.onclick=(()=>showNPC(i)); container.appendChild(btn);} renderNPCMasterActions();}
+document.getElementById('npc-next-page').addEventListener('click',()=>{npcPage=(npcPage+1)%Math.ceil(Math.max(1,npcs.length)/npcPerPage); renderNPCs();});
+function showNPC(idx){const n=npcs[idx]; const infoDiv=document.getElementById('npc-info'); 
+let html=`Nome: <input type="text" value="${n.nome}" onchange="editNPC(${idx},'nome',this.value)"><br>`;
+html+=`Idade: <input type="number" value="${n.idade}" onchange="editNPC(${idx},'idade',this.value)"><br>`;
+html+=`Info: <input type="text" value="${n.info}" onchange="editNPC(${idx},'info',this.value)"><br>`;
+html+=`Vida: <input type="number" value="${n.vida}" onchange="editNPC(${idx},'vida',this.value)"><br>`;
+html+=`Inventário:<div class="hotbar">`; (n.itens||[]).forEach((i,id)=>{html+=`<div class="hotbar-item" onclick="removeNPCItem(${idx},${id})">${i}</div>`;}); html+=`<div class="hotbar-item" onclick="addNPCItem(${idx})">+ Item</div></div>`;
+html+=`Habilidades:<div class="hotbar">`; (n.habilidades||[]).forEach((h,id)=>{html+=`<div class="hotbar-item" onclick="removeNPCHabilidade(${idx},${id})">${h}</div>`;}); html+=`<div class="hotbar-item" onclick="addNPCHabilidade(${idx})">+ Habilidade</div></div>`;
+infoDiv.innerHTML=html;}
+function editNPC(idx,field,value){npcs[idx][field]=field==='idade'||field==='vida'?Number(value):value; renderNPCs();}
+function addNPC(){const name=prompt('Nome do NPC:'); if(!name) return; npcs.push({nome:name,idade:20,info:'',vida:20,itens:[],habilidades:[]}); renderNPCs();}
+function removeNPC(idx){npcs.splice(idx,1); renderNPCs();}
+function addNPCItem(idx){const item=prompt('Nome do item:'); if(item) npcs[idx].itens.push(item); showNPC(idx);}
+function removeNPCItem(idx,id){npcs[idx].itens.splice(id,1); showNPC(idx);}
+function addNPCHabilidade(idx){const h=prompt('Nome da habilidade:'); if(h) npcs[idx].habilidades.push(h); showNPC(idx);}
+function removeNPCHabilidade(idx,id){npcs[idx].habilidades.splice(id,1); showNPC(idx);}
+function renderNPCMasterActions(){const div=document.getElementById('npc-mestre-actions'); div.innerHTML=''; const addBtn=document.createElement('button'); addBtn.innerText='Adicionar NPC'; addBtn.onclick=addNPC; div.appendChild(addBtn);}
+
+// MISSÕES
+let missoes = [];
+function renderMissoes() {
+  const container = document.getElementById('missoes-list');
+  container.innerHTML = '';
+  missoes.forEach((m, idx) => {
+    const div = document.createElement('div');
+    div.className = 'hitbox';
+    div.innerHTML = `
+      ${m.texto} - <b>${m.status}</b>
+      <div>
+        ${m.status === 'Pendente' ? `<button onclick="aceitarMissao(${idx})">Aceitar</button>` : ''}
+        ${m.status === 'Em andamento' ? `<button onclick="concluirMissao(${idx})">Concluir</button>` : ''}
+      </div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function adicionarMiss
